@@ -12,17 +12,20 @@ public class Cliente {
     private String nombre;
     private int prioridad; //Entero entre 1 y 3: 1 básico, 2 afiliado, 3 premium.
     private ListaProductos carrito;
+    private String ubicacion; //Nombre de la ubicación del cliente en el mapa (un vértice del Grafo).
 
     //Constructor.
 
-    //Crea un cliente con carrito vacío. Lanza una excepción si la prioridad no está entre 1 y 3.
-    public Cliente(String nombre, int prioridad) {
+    //Crea un cliente con carrito vacío y la ubicación indicada.
+    //Lanza una excepción si la prioridad no está entre 1 y 3.
+    public Cliente(String nombre, int prioridad, String ubicacion) {
         if (prioridad < PRIORIDAD_BASICA || prioridad > PRIORIDAD_PREMIUM) {
             throw new IllegalArgumentException("La prioridad debe estar entre 1 y 3.");
         }
         this.nombre = nombre;
         this.prioridad = prioridad;
         this.carrito = new ListaProductos();
+        this.ubicacion = ubicacion;
     }
 
     //Getters y setters.
@@ -47,6 +50,14 @@ public class Cliente {
 
     public ListaProductos getCarrito() {
         return carrito;
+    }
+
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
     //Otros métodos.
@@ -82,7 +93,7 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return String.format("%s | Tipo: %s (prioridad %d) | Productos distintos en carrito: %d",
-                nombre, getTipoCliente(), prioridad, carrito.getTamano());
+        return String.format("%s | Tipo: %s (prioridad %d) | Ubicación: %s | Productos distintos en carrito: %d",
+                nombre, getTipoCliente(), prioridad, ubicacion, carrito.getTamano());
     }
 }
